@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Card</title>
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f3e6f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .property-card {
+      width: 380px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .property-content {
+      padding: 15px;
+    }
+
+    .property-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .property-location {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .property-details {
+      font-size: 14px;
+      color: #333;
+      background: #f8f8f8;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .extra-content {
+      display: none;
+      font-size: 14px;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff3cd;
+      line-height: 1.6;
+    }
+
+    .property-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .btn.read {
+      background: #00aaff;
+    }
+
+    .btn.read:hover {
+      background: #008ecc;
+    }
+
+    .btn.plan {
+      background: #28a745;
+    }
+
+    .btn.plan:hover {
+      background: #1f7d34;
+    }
+
+    .btn.call {
+      background: #dc3545;
+    }
+
+    .btn.call:hover {
+      background: #a51f2c;
+    }
+
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      
+      justify-content: center;
+      align-items: center;
+    }
+    
+
+    .modal-content {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="property-card">
+    <img src="images/home.png" alt="Apartment">
+    <div class="property-content">
+      <h2 class="property-title">🏡 Bella Vista Flats</h2>
+      <p class="property-location">📍 Ambattur, Chennai</p>
+      
+      <div class="property-details">
+        • Flat: 950 sqft | 2 BHK | Price: ₹85 Lakhs + Reg <br>
+        • Flat: 1200 sqft | 3 BHK | Price: ₹1.2 Cr + Reg <br>
+        • Total Floors: 3 | Flats/Floor: 2 | Total Flats: 6 <br>
+        • Facing: East | Road Width: 30 ft
+      </div>
+
+      
+      <div class="extra-content" id="extraContent">
+        <p><b>📌 Address</b><br>
+        MMM Solutions, 25 Eswar Flats, C-97, Crescent Rd, Thiruvengada Nagar, Ambattur, Chennai, Tamil Nadu 600053</p>
+        <p>🌍 <a href="https://goo.gl/maps/" target="_blank">View on Google Maps</a></p>
+        <p><b>📍 Nearby</b><br>
+        • CSI Church Ambattur – 1.4 km <br>
+        • Axis Bank ATM – 1.7 km <br>
+        • Sri Vaishnavi Nursing Home – 0.1 km <br>
+        • TI School <br>
+        • Ambattur Railway Station</p>
+      </div>
+
+        
+
+      <div class="property-buttons">
+        <button class="btn read" id="toggleBtn">Read More</button>
+        <button class="btn plan" id="floorPlanBtn">View Floor Plan</button>
+        <button class="btn call">Call Now</button>
+      </div>
+    </div>
+  </div>
+
+ <div class="modal" id="floorPlanModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal"></span>
+      <h3>🗂 Floor Plan</h3>
+      <img src="images/desig.jpg" alt="Floor Plan" height="500px" width="400px">
+    </div>
+  </div>
+
+<script>
+      const toggleBtn = document.getElementById("toggleBtn");
+    const extraContent = document.getElementById("extraContent");
+    const floorPlanBtn = document.getElementById("floorPlanBtn");
+    const modal = document.getElementById("floorPlanModal");
+    const closeModal = document.getElementById("closeModal");
+
+
+    toggleBtn.addEventListener("click", () => {
+      if (extraContent.style.display === "block") {
+        extraContent.style.display = "none";
+        toggleBtn.textContent = "Read More";
+      } else {
+        extraContent.style.display = "block";
+        toggleBtn.textContent = "Read Less";
+      }
+    });
+
+ 
+   
+    floorPlanBtn.addEventListener("click", () => {
+      modal.style.display = "flex";
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  
+</script>
+  
+</body>
+</html>
